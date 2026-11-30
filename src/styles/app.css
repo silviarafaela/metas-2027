@@ -1,0 +1,92 @@
+/* ---------- Estrutura geral ---------- */
+.app {
+  min-height: 100%;
+  display: flex;
+}
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  padding:
+    calc(var(--seg-topo) + var(--e5))
+    calc(var(--seg-dir) + var(--e5))
+    calc(var(--seg-baixo) + var(--altura-abas) + var(--e6))
+    calc(var(--seg-esq) + var(--e5));
+}
+.conteudo-interno {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e5);
+}
+
+/* ---------- Barra de abas (iPhone) ---------- */
+.abas {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  padding: var(--e2) calc(var(--seg-dir) + var(--e2)) calc(var(--seg-baixo) + var(--e2)) calc(var(--seg-esq) + var(--e2));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--linha);
+}
+.aba {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texto-2);
+  border-radius: var(--raio-pequeno);
+}
+.aba .icone-aba {
+  width: 48px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: var(--pilula);
+  transition: background 0.2s;
+}
+.aba.ativa { color: var(--texto); }
+.aba.ativa .icone-aba { background: var(--lilas-claro); color: var(--lilas-escuro); }
+
+/* ---------- Barra lateral (iPad e telas largas) ---------- */
+.lateral { display: none; }
+
+@media (min-width: 768px) {
+  .abas { display: none; }
+  .lateral {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e1);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: calc(var(--largura-lateral) + var(--seg-esq));
+    flex-shrink: 0;
+    padding: calc(var(--seg-topo) + var(--e6)) var(--e4) calc(var(--seg-baixo) + var(--e5)) calc(var(--seg-esq) + var(--e4));
+    background: var(--branco);
+    border-right: 1px solid var(--linha);
+  }
+  .lateral-marca {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    padding: 0 var(--e3) var(--e5);
+  }
+  .item-lateral {
+    display: flex; align-items: center; gap: var(--e3);
+    padding: 10px var(--e3);
+    border-radius: var(--pilula);
+    color: var(--texto-2);
+    font-weight: 600;
+  }
+  .item-lateral.ativo { background: var(--lilas-claro); color: var(--texto); }
+  .item-lateral.ativo svg { color: var(--lilas-escuro); }
+  .lateral-sub { padding-left: var(--e3); }
+  .conteudo { padding-bottom: calc(var(--seg-baixo) + var(--e6)); padding-left: var(--e6); padding-right: calc(var(--seg-dir) + var(--e6)); }
+}

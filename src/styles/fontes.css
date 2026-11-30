@@ -1,0 +1,16 @@
+/* Fontes Google (Fraunces e Nunito) guardadas dentro do app, para funcionar sem internet.
+   Só o alfabeto latino (inclui á, ç, ã...), para ficar leve. */
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Nunito Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url(@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2) format('woff2-variations');
+}

@@ -1,0 +1,55 @@
+/* Cores, fontes e medidas do app. Mude aqui para mudar o visual inteiro. */
+:root {
+  /* Base */
+  --creme: #FBF8F1;
+  --branco: #FFFFFF;
+  --lilas: #B9A6E8;
+  --lilas-claro: #ECE5FA;
+  --lilas-escuro: #7E6AC0; /* para texto/ícone sobre lilás claro */
+  --manteiga: #F7E7A1;
+  --manteiga-claro: #FDF6D8;
+  --texto: #3D3550;
+  --texto-2: #8A829C;
+  --cinza-claro: #EFECE6;
+  --linha: #EEE9E0;
+
+  /* Paleta das metas (8 tons pastel) */
+  --meta-lilas: #B9A6E8;
+  --meta-manteiga: #F7E7A1;
+  --meta-rosa: #F5C2D0;
+  --meta-menta: #BFE6D3;
+  --meta-pessego: #F8CDB0;
+  --meta-ceu: #BBDDF3;
+  --meta-lavanda: #D6CCF2;
+  --meta-areia: #E6D8C3;
+
+  /* Fontes */
+  --fonte-titulo: 'Fraunces Variable', Georgia, serif;
+  --fonte-texto: 'Nunito Variable', -apple-system, system-ui, sans-serif;
+
+  /* Formas */
+  --raio: 20px;
+  --raio-pequeno: 14px;
+  --pilula: 999px;
+  --sombra: 0 1px 2px rgba(61, 53, 80, 0.04), 0 4px 16px rgba(61, 53, 80, 0.04);
+
+  /* Espaços */
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 32px;
+  --e7: 48px;
+
+  /* Área segura do iPhone (notch e barra inferior) */
+  --seg-topo: env(safe-area-inset-top, 0px);
+  --seg-baixo: env(safe-area-inset-bottom, 0px);
+  --seg-esq: env(safe-area-inset-left, 0px);
+  --seg-dir: env(safe-area-inset-right, 0px);
+
+  --altura-abas: 64px;
+  --largura-lateral: 240px;
+
+  color-scheme: light;
+}
