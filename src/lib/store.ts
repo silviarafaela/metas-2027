@@ -85,7 +85,7 @@ function apagar(col: Colecao, ids: string[]) {
 }
 
 // ---------- Metas grandes ----------
-export const LIMITE_METAS = 15;
+export const LIMITE_METAS = 25;
 
 export function salvarMetaGrande(m: SemBase<MetaGrande>) {
   return salvar<MetaGrande>('metasGrandes', m);

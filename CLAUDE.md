@@ -33,7 +33,7 @@ Explique o que foi feito sem jargão (ou explique o jargão quando for inevitáv
 App gratuito, só para mim, no Safari do iPhone e iPad instalado na tela inicial. Português do Brasil, datas dd/mm/aaaa, semana começa na segunda. Só tema claro.
 
 ## Estrutura
-Meta grande de 2027 (até 15; nome, cor, ícone, frase de motivo) → Metas menores (prazo por mês OU por trimestre, escolhido na criação; alvo numérico opcional) → Hábitos (ligados a uma ou mais metas menores).
+Meta grande de 2027 (até 25; nome, cor, ícone, frase de motivo) → Metas menores (prazo por mês OU por trimestre, escolhido na criação; alvo numérico opcional) → Hábitos (ligados a uma ou mais metas menores).
 
 ## Hábitos
 Frequência todo dia, dias da semana escolhidos, ou X vezes por semana. Tipo "feito/não feito" ou número com alvo diário (ex.: 8 copos). Check-in com um toque; dá para marcar dias anteriores. Um hábito pode ser ligado ao sono (ex.: "Dormir 7 h") e ser marcado sozinho.
