@@ -17,7 +17,7 @@ Explique o que foi feito sem jargão (ou explique o jargão quando for inevitáv
 - `src/lib/store.ts`: dados guardados no aparelho (localStorage, chave `metas2027:dados:v1`), funções de salvar/apagar/marcar e backup.
 - `src/lib/calculos.ts`: regras de sequência, recorde e progresso. Hoje só conta no progresso se já tiver algo marcado; número com alvo vale parcial; "X por semana" vale feitos/X por semana.
 - `src/screens/Trimestres.tsx` (rota `/trimestres`, em Mais e na barra lateral): metas menores agrupadas pelo trimestre de 2027 em que precisam ser cumpridas (prazo por mês entra no trimestre do mês), com filtro por meta grande e progresso de cada trimestre.
-- `src/screens/Nicotina.tsx` (rota `/nicotina`, em Mais e na barra lateral) + `src/lib/nicotina.ts` + `src/components/CartaoNicotina.tsx` (cartão na tela Hoje): registro diário "não fumei / fumei" (coleção `nicotina`, id = dia), com vontade 0–5, quantidade e anotação opcionais. Sequência = dias seguidos sem fumar; hoje sem registro não quebra; dia passado sem registro quebra (o app avisa quais faltam). Recorde, total e conquistas (1, 3, 7, 14, 21, 30, 60, 90, 180, 365 dias).
+- `src/screens/Nicotina.tsx` (rota `/nicotina`, em Mais e na barra lateral) + `src/lib/nicotina.ts`: registro diário "não fumei / fumei" (coleção `nicotina`, id = dia), com vontade 0–5, quantidade e anotação opcionais. Sequência = dias seguidos sem fumar; hoje sem registro não quebra; dia passado sem registro quebra (o app avisa quais faltam). Recorde, total e conquistas (1, 3, 7, 14, 21, 30, 60, 90, 180, 365 dias).
 - `src/lib/useProgresso.ts`: junta dados e índice de marcações para as telas.
 - Rotas de formulário ficam sob `/metas/...` (`/metas/nova`, `/metas/:id`, `/metas/menor/...`, `/metas/habito/...`, com `?voltar=` para saber para onde voltar).
 - `.github/workflows/deploy.yml`: publica a cada push na `main`, usando as variáveis do repositório `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (`vars.*`).
@@ -61,7 +61,7 @@ Barra de abas Hoje, Metas, Bem-estar, Progresso, Mais (Mapa e Ajustes); no iPad,
 - **Bem-estar:** emoções, indicador de estresse (gráfico de ondas da semana), sono com nota, grade do ano de humor.
 - **Progresso:** seletor em pílula Semana/Mês/Ano, porcentagem por meta, grade do ano por hábito (12 colunas de meses × 31 linhas de dias; lilás = cumprido, manteiga = parcial, cinza claro = não).
 - **Trimestres** (pedido extra): metas menores organizadas pelo trimestre de 2027 em que devem ser cumpridas.
-- **Sem nicotina** (pedido extra): registro de todos os dias (não fumei / fumei), placar de dias seguidos, recorde, calendário e conquistas; cartão rápido na tela Hoje.
+- **Sem nicotina** (pedido extra): registro de todos os dias (não fumei / fumei), placar de dias seguidos, recorde, calendário e conquistas; fica só em Mais (e na barra lateral do iPad), não aparece na tela Hoje.
 - **Mapa:** árvore recolhível meta grande → metas menores → hábitos.
 - **Ajustes:** horário do lembrete, lista de emoções, meta de horas de sono, código do atalho do Saúde, exportar/importar backup, sair.
 

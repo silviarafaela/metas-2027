@@ -125,7 +125,3 @@
 .conquista-icone { display: grid; place-items: center; }
 .conquista.ok .conquista-icone { color: #C9A227; }
 
-/* cartão na tela Hoje */
-.cartao-nicotina { flex-direction: row; align-items: center; gap: var(--e4); padding: var(--e4) var(--e5); }
-.cartao-nicotina .icone-meta { background: var(--lilas-claro); color: var(--lilas-escuro); }
-.cartao-nicotina-texto { flex: 1; display: flex; flex-direction: column; }
