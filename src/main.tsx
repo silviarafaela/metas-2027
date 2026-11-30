@@ -5,6 +5,8 @@ import './styles/fontes.css';
 import './styles/global.css';
 import './styles/app.css';
 import './styles/componentes.css';
+import './styles/formularios.css';
+import './styles/telas.css';
 import App from './App';
 
 // Guarda o app no aparelho para abrir sem internet e se atualiza sozinho.

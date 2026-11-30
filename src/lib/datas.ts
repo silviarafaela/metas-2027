@@ -46,3 +46,29 @@ export function dataPorExtenso(d: Date): string {
   const t = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
+
+export const NOMES_MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+export const NOMES_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+
+/** Converte "aaaa-mm-dd" em data (fuso local). */
+export function deChave(k: string): Date {
+  const [a, m, d] = k.split('-').map(Number);
+  return new Date(a, m - 1, d);
+}
+
+export function somarDias(d: Date, n: number): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+}
+
+export function hoje(): Date {
+  const a = new Date();
+  return new Date(a.getFullYear(), a.getMonth(), a.getDate());
+}
+
+export function hojeChave(): string {
+  return chaveDia(new Date());
+}
+
+export function diasNoMes(ano: number, mes: number): number {
+  return new Date(ano, mes + 1, 0).getDate();
+}

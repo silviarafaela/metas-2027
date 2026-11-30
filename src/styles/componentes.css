@@ -29,7 +29,7 @@
 }
 .botao:active { transform: scale(0.97); }
 .botao:disabled { opacity: 0.5; cursor: default; }
-.botao.principal { background: var(--lilas); color: var(--branco); }
+.botao.principal { background: var(--lilas); color: var(--texto); }
 .botao.secundario { background: var(--lilas-claro); color: var(--texto); }
 .botao.destaque { background: var(--manteiga); color: var(--texto); }
 .botao.fantasma { background: transparent; color: var(--texto-2); }

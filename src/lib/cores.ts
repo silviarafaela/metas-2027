@@ -11,3 +11,7 @@ export const CORES_METAS = [
 ] as const;
 
 export type CorMeta = (typeof CORES_METAS)[number]['id'];
+
+export function valorCor(id: string): string {
+  return CORES_METAS.find((c) => c.id === id)?.valor ?? CORES_METAS[0].valor;
+}
