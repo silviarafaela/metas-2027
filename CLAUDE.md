@@ -16,11 +16,12 @@ Explique o que foi feito sem jargão (ou explique o jargão quando for inevitáv
 - `src/lib/tipos.ts`: formato dos dados (MetaGrande, MetaMenor, Habito, Registro). Todo item tem `id`, `criadoEm`, `atualizadoEm` e `apagado` (apagar = marcar), pensando na sincronização.
 - `src/lib/store.ts`: dados guardados no aparelho (localStorage, chave `metas2027:dados:v1`), funções de salvar/apagar/marcar e backup.
 - `src/lib/calculos.ts`: regras de sequência, recorde e progresso. Hoje só conta no progresso se já tiver algo marcado; número com alvo vale parcial; "X por semana" vale feitos/X por semana.
+- `src/screens/Trimestres.tsx` (rota `/trimestres`, em Mais e na barra lateral): metas menores agrupadas pelo trimestre de 2027 em que precisam ser cumpridas (prazo por mês entra no trimestre do mês), com filtro por meta grande e progresso de cada trimestre.
 - `src/lib/useProgresso.ts`: junta dados e índice de marcações para as telas.
 - Rotas de formulário ficam sob `/metas/...` (`/metas/nova`, `/metas/:id`, `/metas/menor/...`, `/metas/habito/...`, com `?voltar=` para saber para onde voltar).
 - `.github/workflows/deploy.yml`: publica a cada push na `main`, usando as variáveis do repositório `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (`vars.*`).
 - Fontes Fraunces e Nunito ficam dentro do app (`src/styles/fontes.css`) para funcionar offline.
-- Estado das partes: Parte 1 (estrutura, visual, PWA, publicação) e Parte 2 (metas, metas menores, hábitos, check-in, sequência, progresso, grade do ano, mapa, backup) prontas. Faltam: bem-estar (emoções, estresse, sono), Supabase (login e sincronização), atalho do Saúde, lembretes, padrões.
+- Estado das partes: Parte 1 (estrutura, visual, PWA, publicação) e Parte 2 (metas, metas menores, hábitos, check-in, sequência, progresso, grade do ano, mapa, backup) prontas, mais a página Trimestres. Faltam: bem-estar (emoções, estresse, sono), Supabase (login e sincronização), atalho do Saúde, lembretes, padrões.
 - Comandos: `npm run dev` (testar), `npm run build` (gerar versão final).
 
 ---
@@ -58,6 +59,7 @@ Barra de abas Hoje, Metas, Bem-estar, Progresso, Mais (Mapa e Ajustes); no iPad,
 - **Metas:** cartões grandes com ícone, cor e progresso do ano; abrir mostra as metas menores.
 - **Bem-estar:** emoções, indicador de estresse (gráfico de ondas da semana), sono com nota, grade do ano de humor.
 - **Progresso:** seletor em pílula Semana/Mês/Ano, porcentagem por meta, grade do ano por hábito (12 colunas de meses × 31 linhas de dias; lilás = cumprido, manteiga = parcial, cinza claro = não).
+- **Trimestres** (pedido extra): metas menores organizadas pelo trimestre de 2027 em que devem ser cumpridas.
 - **Mapa:** árvore recolhível meta grande → metas menores → hábitos.
 - **Ajustes:** horário do lembrete, lista de emoções, meta de horas de sono, código do atalho do Saúde, exportar/importar backup, sair.
 

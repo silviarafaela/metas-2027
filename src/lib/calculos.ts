@@ -194,3 +194,20 @@ export function textoPrazo(m: MetaMenor): string {
   const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   return `até ${meses[m.prazoValor - 1]}`;
 }
+
+// ---------- Trimestres ----------
+
+/** Em qual trimestre de 2027 a meta menor precisa ser cumprida (1 a 4). */
+export function trimestreDe(m: MetaMenor): number {
+  return m.prazoTipo === 'trimestre' ? m.prazoValor : Math.ceil(m.prazoValor / 3);
+}
+
+/** Primeiro e último dia de um trimestre de 2027. */
+export function periodoTrimestre(t: number): { ini: Date; fim: Date } {
+  return { ini: new Date(ANO_DO_APP, (t - 1) * 3, 1), fim: new Date(ANO_DO_APP, t * 3, 0) };
+}
+
+/** Ordem para listar metas menores pelo prazo (mês ou fim do trimestre). */
+export function ordemPrazo(m: MetaMenor): number {
+  return m.prazoTipo === 'mes' ? m.prazoValor : m.prazoValor * 3 + 0.5;
+}

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Plus, Target } from 'lucide-react';
+import { CalendarRange, Plus, Target } from 'lucide-react';
 import { BarraProgresso, Botao, Cabecalho, EstadoVazio } from '../components/base';
 import { IconeMeta } from '../components/IconeMeta';
 import { LIMITE_METAS } from '../lib/store';
@@ -48,6 +48,11 @@ export function Metas() {
       })}
       {antesDoAno && b.grandes.length > 0 && (
         <p className="aviso">A barra do ano começa a encher em 01/01/{ANO_DO_APP}. Até lá, mostro o progresso da semana.</p>
+      )}
+      {b.menores.length > 0 && (
+        <Link to="/trimestres" style={{ display: 'contents' }}>
+          <Botao largo variante="destaque"><CalendarRange size={20} /> Ver por trimestre</Botao>
+        </Link>
       )}
       {b.grandes.length < LIMITE_METAS && (
         <Link to="/metas/nova" style={{ display: 'contents' }}>
