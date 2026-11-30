@@ -13,6 +13,7 @@ import { MetaDetalhe } from './screens/MetaDetalhe';
 import { MetaMenorForm } from './screens/MetaMenorForm';
 import { HabitoForm } from './screens/HabitoForm';
 import { Trimestres } from './screens/Trimestres';
+import { Nicotina } from './screens/Nicotina';
 
 // HashRouter: os endereços ficam como .../metas-2027/#/metas.
 // Assim o GitHub Pages nunca mostra "página não encontrada" ao recarregar.
@@ -41,6 +42,7 @@ function Telas() {
       <Route path="/bem-estar" element={<BemEstar />} />
       <Route path="/progresso" element={<Progresso />} />
       <Route path="/mais" element={<Mais />} />
+      <Route path="/nicotina" element={<Nicotina />} />
       <Route path="/trimestres" element={<Trimestres />} />
       <Route path="/mapa" element={<Mapa />} />
       <Route path="/ajustes" element={<Ajustes />} />

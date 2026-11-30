@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check, Flame, Minus, Moon, Plus, Smile, Sparkles, Trophy } from 'lucide-react';
 import { Botao, Cabecalho, EstadoVazio } from '../components/base';
 import { FaixaSemana } from '../components/FaixaSemana';
+import { CartaoNicotina } from '../components/CartaoNicotina';
 import { IconeMeta } from '../components/IconeMeta';
 import { dataPorExtenso, chaveDia, formatarData, hoje as hojeF, mesmoDia } from '../lib/datas';
 import { aparece, cumprimento, feitosNestaSemana, sequencia, valorNoDia } from '../lib/calculos';
@@ -42,6 +43,8 @@ export function Hoje() {
         </span>
         {!ehHoje && <Botao pequeno variante="fantasma" onClick={() => setDia(hojeF())}>Voltar para hoje</Botao>}
       </div>
+
+      <CartaoNicotina />
 
       {b.habitos.length === 0 ? (
         <EstadoVazio

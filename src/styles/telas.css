@@ -77,3 +77,55 @@
 .item-trimestre-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .item-trimestre-nome { font-weight: 700; }
 .item-trimestre-pct { min-width: 36px; text-align: right; }
+
+/* ---------- Sem nicotina ---------- */
+.placar { align-items: center; text-align: center; gap: var(--e2); padding: var(--e6) var(--e5); }
+.placar-numero { display: flex; align-items: center; gap: var(--e2); color: var(--lilas-escuro); }
+.placar-numero span { font-family: var(--fonte-titulo); font-size: 64px; line-height: 1; color: var(--texto); }
+.placar-texto { font-weight: 700; }
+.placar-prox { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 6px; margin-top: var(--e2); }
+.placar-prox .progresso { background: var(--branco); }
+.placar-extras { display: flex; gap: var(--e5); flex-wrap: wrap; justify-content: center; font-size: 14px; margin-top: var(--e2); }
+.placar-extras span { display: inline-flex; align-items: center; gap: 4px; }
+
+.nicotina-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
+.nicotina-opcao {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 96px; border-radius: var(--raio); border: 2px solid var(--linha);
+  background: var(--branco); font-weight: 700; font-size: 16px; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+.nicotina-opcao:active { transform: scale(0.97); }
+.nicotina-opcao.livre { color: var(--lilas-escuro); }
+.nicotina-opcao.livre.ativa { background: var(--lilas-claro); border-color: var(--lilas); }
+.nicotina-opcao.fumei.ativa { background: #FDEBE0; border-color: var(--meta-pessego); }
+.nicotina-opcao.fumei { color: #B8765A; }
+
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-cab { text-align: center; font-size: 12px; font-weight: 700; color: var(--texto-2); text-transform: uppercase; }
+.cal-dia {
+  aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent;
+  font-weight: 700; font-size: 14px; cursor: pointer; display: grid; place-items: center; padding: 0;
+  max-width: 44px; width: 100%; justify-self: center;
+}
+.cal-dia.vazio { background: var(--cinza-claro); color: var(--texto-2); }
+.cal-dia.livre { background: var(--lilas); color: var(--texto); }
+.cal-dia.fumei { background: var(--meta-pessego); color: var(--texto); }
+.cal-dia.antes { background: transparent; color: var(--texto-2); }
+.cal-dia.futuro { background: transparent; color: var(--texto-2); opacity: 0.5; cursor: default; }
+.cal-dia.hoje { border-color: var(--manteiga); }
+.cal-dia.sel { border-color: var(--texto); }
+
+.conquistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--e2); }
+.conquista {
+  display: flex; align-items: center; gap: var(--e2); padding: 10px var(--e3);
+  border-radius: var(--raio-pequeno); background: var(--cinza-claro); color: var(--texto-2); font-weight: 600; font-size: 14px;
+}
+.conquista.ok { background: var(--manteiga-claro); color: var(--texto); }
+.conquista-icone { display: grid; place-items: center; }
+.conquista.ok .conquista-icone { color: #C9A227; }
+
+/* cartão na tela Hoje */
+.cartao-nicotina { flex-direction: row; align-items: center; gap: var(--e4); padding: var(--e4) var(--e5); }
+.cartao-nicotina .icone-meta { background: var(--lilas-claro); color: var(--lilas-escuro); }
+.cartao-nicotina-texto { flex: 1; display: flex; flex-direction: column; }

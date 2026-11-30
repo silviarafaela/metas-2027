@@ -50,12 +50,22 @@ export interface Registro extends Base {
   valor: number;
 }
 
+/** Um dia no espaço "Sem nicotina". id = dia (aaaa-mm-dd). */
+export interface DiaNicotina extends Base {
+  dia: string;
+  fumou: boolean;
+  quantidade?: number; // quantos cigarros/vezes, se fumou
+  vontade?: number; // vontade de fumar no dia, 0 a 5
+  nota?: string;
+}
+
 export interface Dados {
   versao: 1;
+  nicotina: DiaNicotina[];
   metasGrandes: MetaGrande[];
   metasMenores: MetaMenor[];
   habitos: Habito[];
   registros: Registro[];
 }
 
-export type Colecao = 'metasGrandes' | 'metasMenores' | 'habitos' | 'registros';
+export type Colecao = 'metasGrandes' | 'metasMenores' | 'habitos' | 'registros' | 'nicotina';

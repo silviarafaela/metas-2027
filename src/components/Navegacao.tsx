@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { Sun, Target, Heart, BarChart3, MoreHorizontal, Network, Settings, CalendarRange } from 'lucide-react';
+import { Sun, Target, Heart, BarChart3, MoreHorizontal, Network, Settings, CalendarRange, Leaf } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 type Item = { para: string; rotulo: string; Icone: LucideIcon };
@@ -13,6 +13,7 @@ export const ABAS: Item[] = [
 ];
 
 const EXTRAS: Item[] = [
+  { para: '/nicotina', rotulo: 'Sem nicotina', Icone: Leaf },
   { para: '/trimestres', rotulo: 'Trimestres', Icone: CalendarRange },
   { para: '/mapa', rotulo: 'Mapa', Icone: Network },
   { para: '/ajustes', rotulo: 'Ajustes', Icone: Settings },
@@ -21,7 +22,7 @@ const EXTRAS: Item[] = [
 /** Barra de abas inferior — aparece no iPhone. */
 export function BarraAbas() {
   const { pathname } = useLocation();
-  const emMais = ['/mapa', '/ajustes', '/trimestres'].includes(pathname);
+  const emMais = ['/mapa', '/ajustes', '/trimestres', '/nicotina'].includes(pathname);
   return (
     <nav className="abas" aria-label="Navegação principal">
       {ABAS.map(({ para, rotulo, Icone }) => (

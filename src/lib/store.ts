@@ -1,13 +1,13 @@
 // Onde os dados ficam guardados: no próprio aparelho (abre rápido e funciona sem internet).
 // Mais tarde, isto também vai sincronizar com o Supabase.
 import { useSyncExternalStore } from 'react';
-import type { Base, Colecao, Dados, Habito, MetaGrande, MetaMenor, Registro } from './tipos';
+import type { Base, Colecao, Dados, DiaNicotina, Habito, MetaGrande, MetaMenor, Registro } from './tipos';
 import { calcularRecorde, indiceRegistros } from './calculos';
 import { hoje } from './datas';
 
 const CHAVE = 'metas2027:dados:v1';
 
-const VAZIO: Dados = { versao: 1, metasGrandes: [], metasMenores: [], habitos: [], registros: [] };
+const VAZIO: Dados = { versao: 1, metasGrandes: [], metasMenores: [], habitos: [], registros: [], nicotina: [] };
 
 function carregar(): Dados {
   try {
@@ -125,6 +125,15 @@ export function marcar(habito: Habito, dia: string, valor: number) {
   // Guarda o recorde de sequência
   const r = calcularRecorde(habito, indiceRegistros(dados.registros), hoje());
   if (r > (habito.recorde ?? 0)) salvarHabito({ ...habito, recorde: r });
+}
+
+// ---------- Sem nicotina ----------
+export function registrarNicotina(d: Omit<DiaNicotina, keyof Base>) {
+  return salvar<DiaNicotina>('nicotina', { ...d, id: d.dia });
+}
+
+export function limparNicotina(dia: string) {
+  apagar('nicotina', [dia]);
 }
 
 // ---------- Backup ----------
